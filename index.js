@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 
-// Modular AI helpers structured after Session-4/examples/
+
 import { MODELS, DEFAULT_MODEL, resolveModel } from "./ai/models.js";
 import { generateChatReply } from "./ai/memory.js";
 
@@ -19,10 +19,6 @@ const __dirname = path.dirname(__filename);
 app.set("view engine", "ejs");
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
-
-// ---------------------------------------------------------------------------
-// Database Schema & Model (MongoDB via Mongoose)
-// ---------------------------------------------------------------------------
 
 // Stores each prompt/response turn grouped by conversationId (allows GET /new)
 const chatSchema = new mongoose.Schema(
@@ -51,6 +47,7 @@ const chatSchema = new mongoose.Schema(
     { timestamps: true }
 );
 
+//Model 'Chat' creates a table named 'Chat' in the db
 const Chat = mongoose.model("Chat", chatSchema);
 
 // Build a MongoDB filter for a conversation (includes legacy docs without conversationId)
@@ -67,7 +64,7 @@ function buildConversationFilter(conversationId) {
     return { conversationId };
 }
 
-// Helper to render views/home.ejs with consistent template variables
+// Renders views/home.ejs with consistent template variables
 function renderHome(
     res,
     { chats, conversationId = "default", selectedModel, error = null, status = 200 }
@@ -82,16 +79,15 @@ function renderHome(
     });
 }
 
-// ---------------------------------------------------------------------------
-// API Endpoints (mirrors Session-4/ai-app/index.js)
-// ---------------------------------------------------------------------------
 
-// GET / -> Load the requested conversation (?chat=<id>) or the most recent chat
+// API Endpoints 
+
+// GET / -> Load the requested conversatio or the most recent chat
 app.get("/", async (req, res) => {
     try {
         let conversationId = (req.query.chat || "").trim();
 
-        // If no ?chat= param was given, open the most recent conversation (if any exists)
+        // If no chat= param was given llike that chat specific chat you want to open, open the most recent conversation (if any exists)
         if (!conversationId) {
             const latest = await Chat.findOne().sort({ createdAt: -1 });
             conversationId = latest?.conversationId || randomUUID();
@@ -127,7 +123,7 @@ app.get("/new", (req, res) => {
     });
 });
 
-// POST /new -> Generate an AI reply using conversation memory, system prompt, and chosen model
+//  Generates an AI reply using conversation memory, system prompt, and chosen model
 app.post("/new", async (req, res) => {
     const prompt = (req.body.prompt || "").trim();
     const conversationId = (req.body.conversationId || "").trim() || randomUUID();
@@ -171,9 +167,7 @@ app.post("/new", async (req, res) => {
     }
 });
 
-// ---------------------------------------------------------------------------
 // Start Server after Database Connection
-// ---------------------------------------------------------------------------
 
 const PORT = process.env.PORT || 3000;
 
