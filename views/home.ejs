@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/global.css" />
+    <link rel="stylesheet" href="/markdown.css" />
+    <!-- Marked parses Markdown AI responses into HTML; DOMPurify prevents XSS -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+    <title>The Ottomans — AI Chat App</title>
+  </head>
+  <body>
+    <nav class="nav-row">
+      <div>
+        <h2>The Ottomans — AI Chat</h2>
+        <p class="subtitle">Ask anything about Ottoman Empire history, sultans, culture, and architecture.</p>
+      </div>
+      <!-- Links directly to GET /new to open a fresh empty chat -->
+      <a class="new-chat-btn" href="/new">+ New Chat</a>
+    </nav>
+
+    <!-- Display a friendly error banner if the database or AI API request fails -->
+    <% if (error) { %>
+      <div class="error-banner" role="alert"><%= error %></div>
+    <% } %>
+
+    <!-- Render all saved conversation turns for this chat from MongoDB -->
+    <div class="chats">
+      <% chats.forEach(c => { %>
+        <div class="chat">
+          <p class="user"><%= c.user_prompt %></p>
+          <div class="ai-wrapper">
+            <% if (c.model) { %>
+              <span class="model-tag"><%= c.model %></span>
+            <% } %>
+            <!-- Use <div> (not <p>) so Markdown block elements nest validly -->
+            <div class="ai markdown-body"><%= c.ai_response %></div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+    <!-- Prompt form: submits conversationId, model, and prompt to POST /new -->
+    <form class="prompt-box" id="promptForm" action="/new" method="post">
+      <!-- Tracks which chat session this message belongs to -->
+      <input type="hidden" name="conversationId" value="<%= conversationId %>" />
+
+      <!-- Model selector dropdown populated from MODELS in ai/models.js -->
+      <select name="model" aria-label="Select Gemini model">
+        <% models.forEach(m => { %>
+          <option value="<%= m.id %>" <%= m.id === selectedModel ? "selected" : "" %>>
+            <%= m.label %>
+          </option>
+        <% }) %>
+      </select>
+
+      <textarea
+        name="prompt"
+        id="promptInput"
+        rows="1"
+        placeholder="Ask about the Ottoman Empire..."
+        required
+      ></textarea>
+      <button type="submit" id="submitBtn">Submit</button>
+    </form>
+
+    <script>
+      const chats = document.querySelector(".chats");
+      const promptInput = document.getElementById("promptInput");
+      const promptForm = document.getElementById("promptForm");
+      const submitBtn = document.getElementById("submitBtn");
+
+      // Auto-expand textarea vertically as the prompt gets longer
+      function autoResizePrompt() {
+        promptInput.style.height = "auto";
+        promptInput.style.height = `${promptInput.scrollHeight}px`;
+        // Only show a scrollbar if the prompt exceeds the CSS max-height
+        promptInput.style.overflowY =
+          promptInput.scrollHeight > promptInput.clientHeight ? "auto" : "hidden";
+      }
+
+      promptInput.addEventListener("input", autoResizePrompt);
+      autoResizePrompt();
+
+      // Press Enter to submit; Shift+Enter inserts a new line
+      promptInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          if (promptInput.value.trim() && !submitBtn.disabled) {
+            promptForm.requestSubmit();
+          }
+        }
+      });
+
+      // Prevent duplicate submissions while waiting for the AI response
+      promptForm.addEventListener("submit", () => {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Thinking...";
+      });
+
+      if (chats.children.length === 0) {
+        // Show an empty-state greeting when no chats exist in this conversation yet
+        chats.style.height = "75vh";
+        chats.innerHTML = `<h3 class="empty-state">I am your Ottoman Empire historian — ask me anything!</h3>`;
+      } else {
+        // Convert plain-text Markdown from each AI message into sanitized HTML
+        document.querySelectorAll(".ai.markdown-body").forEach((el) => {
+          el.innerHTML = DOMPurify.sanitize(marked.parse(el.textContent));
+        });
+
+        // Automatically scroll to the latest message at the bottom
+        window.scrollTo(0, document.body.scrollHeight);
+      }
+    </script>
+  </body>
+</html>

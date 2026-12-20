@@ -1,0 +1,30 @@
+{
+  "name": "miniai-chatapp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node --watch index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mkhizar06/MiniAI-ChatApp.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/mkhizar06/MiniAI-ChatApp/issues"
+  },
+  "homepage": "https://github.com/mkhizar06/MiniAI-ChatApp#readme",
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.146",
+    "ai": "^7.1.15",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  }
+}

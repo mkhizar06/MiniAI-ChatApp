@@ -1,0 +1,278 @@
+/* -------------------------------------------------------------------------
+   The Ottomans — Imperial Crimson & Gold Theme
+   ------------------------------------------------------------------------- */
+
+:root {
+  --ottoman-crimson: #7a1118;
+  --ottoman-crimson-dark: #550b10;
+  --ottoman-crimson-light: #9b1c24;
+  --ottoman-gold: #d4af37;
+  --ottoman-gold-bright: #f2cf66;
+  --ottoman-gold-dark: #8f6b14;
+  --parchment-bg: #f8f1e3;
+  --parchment-card: #fffaf0;
+  --ink-text: #2b1d14;
+  --ink-muted: #6b5544;
+  --shadow-soft: 0 4px 14px rgba(85, 11, 16, 0.14);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  padding: 15px 10px 24px;
+  margin-inline: 360px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink-text);
+  /* Warm parchment background with subtle Ottoman gold glow */
+  background-color: var(--parchment-bg);
+  background-image:
+    radial-gradient(circle at top left, rgba(212, 175, 55, 0.14), transparent 45%),
+    radial-gradient(circle at bottom right, rgba(122, 17, 24, 0.08), transparent 45%);
+  min-height: 100vh;
+}
+
+/* Sticky top navigation bar in royal Ottoman crimson with gold trim */
+nav {
+  background: linear-gradient(135deg, var(--ottoman-crimson-dark) 0%, var(--ottoman-crimson) 60%, var(--ottoman-crimson-light) 100%);
+  color: #fff8e7;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1.5px solid var(--ottoman-gold);
+  box-shadow: var(--shadow-soft);
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+}
+
+nav h2 {
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+  color: var(--ottoman-gold-bright);
+  letter-spacing: 0.02em;
+}
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.new-chat-btn {
+  flex: 0 0 auto;
+  background: linear-gradient(135deg, var(--ottoman-gold-bright), var(--ottoman-gold));
+  color: var(--ottoman-crimson-dark);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 9px 15px;
+  border-radius: 8px;
+  border: 1px solid #f7e39c;
+  white-space: nowrap;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.new-chat-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #f6e7c8;
+  opacity: 0.92;
+  margin-top: 4px;
+}
+
+/* Error alert banner styled to harmonize with the crimson & gold theme */
+.error-banner {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: #fce8e6;
+  color: #7a1118;
+  border: 1px solid var(--ottoman-crimson);
+  border-left: 4px solid var(--ottoman-crimson);
+  font-size: 0.9rem;
+}
+
+/* Chat message list */
+.chats {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 22px 0;
+}
+
+.empty-state {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+  font-weight: 500;
+  color: var(--ottoman-crimson);
+  padding: 20px;
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* User message bubble: imperial crimson with crisp ivory text and gold border */
+.user {
+  display: flex;
+  justify-content: flex-end;
+  background: linear-gradient(135deg, var(--ottoman-crimson), var(--ottoman-crimson-light));
+  color: #fff8e7;
+  margin-inline-start: auto;
+  border-radius: 12px 12px 2px 12px;
+  border: 1px solid var(--ottoman-gold);
+  box-shadow: 0 2px 8px rgba(85, 11, 16, 0.16);
+  width: fit-content;
+  max-width: 85%;
+  padding: 10px 15px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.ai-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+/* Small label showing which Gemini model generated the reply */
+.model-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ottoman-gold-dark);
+  padding-inline-start: 6px;
+  letter-spacing: 0.02em;
+}
+
+/* AI message card: warm ivory parchment with gold border and crimson accent */
+.ai {
+  background-color: var(--parchment-card);
+  color: var(--ink-text);
+  border-radius: 12px;
+  border: 1px solid #e2c779;
+  border-left: 4px solid var(--ottoman-crimson);
+  box-shadow: 0 2px 10px rgba(143, 107, 20, 0.1);
+  width: 100%;
+  padding: 14px 16px;
+  line-height: 1.55;
+}
+
+/* Sticky bottom form in royal crimson with gold accents */
+.prompt-box {
+  background: linear-gradient(135deg, var(--ottoman-crimson-dark) 0%, var(--ottoman-crimson) 100%);
+  border: 1.5px solid var(--ottoman-gold);
+  box-shadow: var(--shadow-soft);
+  position: sticky;
+  bottom: 10px;
+  border-radius: 12px;
+  padding: 9px;
+  display: flex;
+  align-items: flex-end; /* Keeps dropdown and button anchored at bottom as textarea grows */
+  gap: 8px;
+}
+
+.prompt-box select {
+  height: 44px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--ottoman-gold);
+  background-color: #fffaf0;
+  color: var(--ottoman-crimson-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.prompt-box textarea {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  max-height: 40vh; /* Plenty of vertical space to view long prompts at once */
+  padding: 11px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--ottoman-gold);
+  background-color: #fffaf0;
+  color: var(--ink-text);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  resize: none;
+  overflow-y: hidden;
+  display: block;
+}
+
+.prompt-box textarea::placeholder {
+  color: #8f7760;
+}
+
+.prompt-box select:focus,
+.prompt-box textarea:focus {
+  outline: 2px solid var(--ottoman-gold-bright);
+  outline-offset: 1px;
+}
+
+.prompt-box button {
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 22px;
+  background: linear-gradient(135deg, var(--ottoman-gold-bright), var(--ottoman-gold));
+  color: var(--ottoman-crimson-dark);
+  border: 1px solid #f7e39c;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.15s ease;
+}
+
+.prompt-box button:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.prompt-box button:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+@media (width <= 1500px) {
+  body {
+    margin: 0;
+  }
+}
+
+@media (width <= 720px) {
+  .nav-row {
+    flex-wrap: wrap;
+  }
+
+  .prompt-box {
+    flex-wrap: wrap;
+  }
+
+  .prompt-box select {
+    width: 100%;
+  }
+
+  .prompt-box textarea {
+    flex: 1 1 65%;
+  }
+
+  .prompt-box button {
+    padding: 0 16px;
+  }
+}
