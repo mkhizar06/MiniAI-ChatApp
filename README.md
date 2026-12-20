@@ -66,4 +66,4 @@ Create a `.env` file in the project root with the following variable names (do *
 
 ## Live Link
 
-- Deployed URL: _(Add your live deployment URL here)_
+- Deployed URL: https://ai-chatapp-three.vercel.app/
