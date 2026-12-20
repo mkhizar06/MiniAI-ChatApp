@@ -1,5 +1,7 @@
 // Gemini text models offered in the views/home.ejs dropdown.
-// Acts as a single source of truth for both the UI and server-side validation.
+// I created this models.js as a separate file which contains all models used in my app and 
+// so these will be exported directly from this file rather importing in each.
+
 
 export const MODELS = [
   { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite" },
