@@ -1,4 +1,3 @@
-// Mirrors Session-4/examples/memory.js
 // Conversation memory: the AI does not remember anything by itself.
 // We send the whole chat history every time using `messages` instead of `prompt`.
 
@@ -34,7 +33,7 @@ export async function generateChatReply({
 
   const { text } = await generateText({
     model: google(modelId),
-    instructions: SYSTEM_PROMPT, // Matches Session-4/examples/system-prompt.js & memory.js
+    instructions: SYSTEM_PROMPT, // Matches system-prompt.js & memory.js
     messages: messages,
   });
 
