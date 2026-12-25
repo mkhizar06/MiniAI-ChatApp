@@ -7,6 +7,7 @@ A domain-specific AI chatbot focused on **The Ottoman Empire**, styled with an i
 - **System Prompt (Domain Persona):** Configured in `ai/system-prompt.js` (passed as `instructions`) so the chatbot acts as an expert historian and guide specializing in the Ottoman Empire.
 - **Conversation Memory:** `ai/memory.js` loads previous messages from MongoDB and sends them to `generateText` using the `messages` array so the AI remembers earlier context for follow-up questions.
 - **Gemini Model Selector:** Dropdown in `views/home.ejs` to choose a Gemini model (validated server-side via `ai/models.js`), with a model badge shown above each reply.
+- **Conversation History Sidebar:** Collapsible sidebar (sticky on desktop, slide-out drawer on mobile) that lists all past conversations from MongoDB with their first prompt as the title, turn count, and active-chat highlighting.
 - **New Chat Route (`GET /new`):** Visit `/new` (or click **+ New Chat**) to open a fresh empty conversation with separate memory while keeping previous chats stored in MongoDB.
 - **Auto-Expanding Prompt Bar:** Prompt `<textarea>` grows vertically as your prompt gets longer (`Enter` submits, `Shift + Enter` adds a new line).
 - **Ottoman Imperial Theme:** Styled in deep crimson red, antique gold/yellow, and warm parchment across `public/global.css` and `public/markdown.css`.
@@ -24,10 +25,10 @@ MiniAI-ChatApp/
 │   ├── memory.js          # Conversation memory (`messages`) + generateText
 │   └── models.js          # Allowed Gemini models + validation helper
 ├── public/
-│   ├── global.css         # Ottoman red & gold layout, chat UI, expanding prompt bar
+│   ├── global.css         # Ottoman red & gold layout, history sidebar, chat UI, expanding prompt bar
 │   └── markdown.css       # Scoped Markdown styles matching the Ottoman theme
 └── views/
-    └── home.ejs           # Chat feed, model dropdown, new chat button, expanding textarea
+    └── home.ejs           # History sidebar, chat feed, model dropdown, new chat button, expanding textarea
 ```
 
 ## Tech Stack
