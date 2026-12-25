@@ -282,9 +282,14 @@ nav h2 {
 }
 
 .empty-state-logo {
-  width: 72px;
-  height: 72px;
-  filter: drop-shadow(0 4px 10px rgba(85, 11, 16, 0.2));
+  width: 210px;
+  max-width: 60%;
+  height: auto;
+  border-radius: 16px;
+  opacity: 0.72;
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 82%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0) 82%);
+  pointer-events: none;
 }
 
 .chat {
