@@ -8,17 +8,67 @@
     <!-- Marked parses Markdown AI responses into HTML; DOMPurify prevents XSS -->
     <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
-    <title>The Ottomans — AI Chat App</title>
+    <title>Osmanli-AI Chat App</title>
   </head>
   <body>
-    <nav class="nav-row">
-      <div>
-        <h2>The Ottomans — AI Chat</h2>
-        <p class="subtitle">Ask anything about Ottoman Empire history, sultans, culture, and architecture.</p>
-      </div>
-      <!-- Links directly to GET /new to open a fresh empty chat -->
-      <a class="new-chat-btn" href="/new">+ New Chat</a>
-    </nav>
+    <div class="app-layout">
+      <!-- Conversation History Sidebar -->
+      <aside class="sidebar" id="sidebar" aria-label="Conversation history">
+        <div class="sidebar-header">
+          <h3>History</h3>
+          <button
+            type="button"
+            class="sidebar-close"
+            id="sidebarClose"
+            aria-label="Close history sidebar"
+          >
+            &times;
+          </button>
+        </div>
+
+        <a class="sidebar-new-btn" href="/new">+ New Chat</a>
+
+        <div class="history-list">
+          <% if (conversations && conversations.length > 0) { %>
+            <% conversations.forEach(conv => { %>
+              <a
+                href="/?chat=<%= encodeURIComponent(conv.conversationId) %>"
+                class="history-item <%= conv.conversationId === conversationId ? 'active' : '' %>"
+                title="<%= conv.title %>"
+              >
+                <span class="history-title"><%= conv.title %></span>
+                <span class="history-meta">
+                  <%= conv.messageCount %> <%= conv.messageCount === 1 ? 'turn' : 'turns' %>
+                </span>
+              </a>
+            <% }) %>
+          <% } else { %>
+            <p class="history-empty">No past conversations yet.</p>
+          <% } %>
+        </div>
+      </aside>
+
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+      <main class="main-content">
+        <nav class="nav-row">
+          <div class="nav-title-group">
+            <button
+              type="button"
+              class="sidebar-toggle"
+              id="sidebarToggle"
+              aria-label="Open history sidebar"
+            >
+              &#9776;
+            </button>
+            <div>
+              <h2>The Ottomans — AI Chat</h2>
+              <p class="subtitle">Ask anything about Ottoman Empire history, sultans, culture, and architecture.</p>
+            </div>
+          </div>
+          <!-- Links directly to GET /new to open a fresh empty chat -->
+          <a class="new-chat-btn" href="/new">+ New Chat</a>
+        </nav>
 
     <!-- Display a friendly error banner if the database or AI API request fails -->
     <% if (error) { %>
@@ -64,8 +114,28 @@
       ></textarea>
       <button type="submit" id="submitBtn">Submit</button>
     </form>
+      </main>
+    </div>
 
     <script>
+      const sidebar = document.getElementById("sidebar");
+      const sidebarToggle = document.getElementById("sidebarToggle");
+      const sidebarClose = document.getElementById("sidebarClose");
+      const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+      function setSidebarOpen(open) {
+        sidebar.classList.toggle("open", open);
+        sidebarBackdrop.classList.toggle("open", open);
+      }
+
+      sidebarToggle?.addEventListener("click", () => setSidebarOpen(true));
+      sidebarClose?.addEventListener("click", () => setSidebarOpen(false));
+      sidebarBackdrop?.addEventListener("click", () => setSidebarOpen(false));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && sidebar.classList.contains("open")) {
+          setSidebarOpen(false);
+        }
+      });
       const chats = document.querySelector(".chats");
       const promptInput = document.getElementById("promptInput");
       const promptForm = document.getElementById("promptForm");
@@ -102,7 +172,7 @@
       if (chats.children.length === 0) {
         // Show an empty-state greeting when no chats exist in this conversation yet
         chats.style.height = "75vh";
-        chats.innerHTML = `<h3 class="empty-state">Hos Geldin Hunkarim! — Buyruk Nedir?></h3>`;
+        chats.innerHTML = `<h3 class="empty-state">Hos Geldin Hunkarim! — Buyruk Nedir?</h3>`;
       } else {
         // Convert plain-text Markdown from each AI message into sanitized HTML
         document.querySelectorAll(".ai.markdown-body").forEach((el) => {

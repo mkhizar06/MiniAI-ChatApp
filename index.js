@@ -64,14 +64,38 @@ function buildConversationFilter(conversationId) {
     return { conversationId };
 }
 
+// Fetch conversation list for the sidebar (grouped by conversationId, newest first)
+async function getConversationHistory() {
+    const rows = await Chat.aggregate([
+        { $sort: { createdAt: 1 } },
+        {
+            $group: {
+                _id: { $ifNull: ["$conversationId", "default"] },
+                title: { $first: "$user_prompt" },
+                lastUpdated: { $max: "$createdAt" },
+                messageCount: { $sum: 1 },
+            },
+        },
+        { $sort: { lastUpdated: -1 } },
+    ]);
+
+    return rows.map((row) => ({
+        conversationId: row._id || "default",
+        title: row.title || "Untitled chat",
+        lastUpdated: row.lastUpdated,
+        messageCount: row.messageCount,
+    }));
+}
+
 // Renders views/home.ejs with consistent template variables
 function renderHome(
     res,
-    { chats, conversationId = "default", selectedModel, error = null, status = 200 }
+    { chats, conversations = [], conversationId = "default", selectedModel, error = null, status = 200 }
 ) {
     const safeModel = resolveModel(selectedModel);
     return res.status(status).render("home", {
         chats,
+        conversations,
         conversationId,
         models: MODELS,
         selectedModel: safeModel,
@@ -94,13 +118,16 @@ app.get("/", async (req, res) => {
         }
 
         // Sort oldest-to-newest so the feed reads top-to-bottom
-        const chats = await Chat.find(buildConversationFilter(conversationId)).sort({ createdAt: 1 });
+        const [chats, conversations] = await Promise.all([
+            Chat.find(buildConversationFilter(conversationId)).sort({ createdAt: 1 }),
+            getConversationHistory(),
+        ]);
 
         // Keep the last used model selected in the dropdown
         const lastChat = chats.length > 0 ? chats[chats.length - 1] : null;
         const selectedModel = resolveModel(lastChat?.model);
 
-        renderHome(res, { chats, conversationId, selectedModel });
+        renderHome(res, { chats, conversations, conversationId, selectedModel });
     } catch (err) {
         console.error("Error loading chats:", err);
         renderHome(res, {
@@ -115,9 +142,16 @@ app.get("/", async (req, res) => {
 
 // GET /new -> Open a brand-new empty chat with a fresh conversationId
 // Previous chats remain safely stored in MongoDB.
-app.get("/new", (req, res) => {
+app.get("/new", async (req, res) => {
+    let conversations = [];
+    try {
+        conversations = await getConversationHistory();
+    } catch (err) {
+        console.error("Error loading conversation history:", err);
+    }
     renderHome(res, {
         chats: [],
+        conversations,
         conversationId: randomUUID(),
         selectedModel: DEFAULT_MODEL,
     });
@@ -157,8 +191,15 @@ app.post("/new", async (req, res) => {
     } catch (err) {
         console.error("Error generating AI response:", err);
         const detail = err?.message ? ` (${err.message})` : "";
+        let conversations = [];
+        try {
+            conversations = await getConversationHistory();
+        } catch {
+            // Ignore secondary error while already handling AI/DB failure
+        }
         renderHome(res, {
             chats: previousChats,
+            conversations,
             conversationId,
             selectedModel,
             error: `Could not generate response. Check your API key, model availability, or try another model.${detail}`,

@@ -23,8 +23,6 @@
 }
 
 body {
-  padding: 15px 10px 24px;
-  margin-inline: 360px;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--ink-text);
   /* Warm parchment background with subtle Ottoman gold glow */
@@ -33,6 +31,155 @@ body {
     radial-gradient(circle at top left, rgba(212, 175, 55, 0.14), transparent 45%),
     radial-gradient(circle at bottom right, rgba(122, 17, 24, 0.08), transparent 45%);
   min-height: 100vh;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Conversation History Sidebar */
+.sidebar {
+  width: 280px;
+  flex: 0 0 280px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 14px;
+  background: linear-gradient(180deg, #fffaf0 0%, #f5ebd6 100%);
+  border-right: 1.5px solid var(--ottoman-gold);
+  box-shadow: 2px 0 12px rgba(85, 11, 16, 0.08);
+  z-index: 30;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.sidebar-header h3 {
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+  color: var(--ottoman-crimson-dark);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+.sidebar-close {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--ottoman-crimson-dark);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.sidebar-new-btn {
+  display: block;
+  text-align: center;
+  background: linear-gradient(135deg, var(--ottoman-crimson-dark), var(--ottoman-crimson));
+  color: var(--ottoman-gold-bright);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--ottoman-gold);
+  transition: filter 0.15s ease;
+}
+
+.sidebar-new-btn:hover {
+  filter: brightness(1.08);
+}
+
+.history-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 2px;
+}
+
+.history-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink-text);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.history-item:hover {
+  background-color: rgba(212, 175, 55, 0.14);
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.history-item.active {
+  background: linear-gradient(135deg, rgba(122, 17, 24, 0.1), rgba(212, 175, 55, 0.2));
+  border-color: var(--ottoman-crimson);
+  border-left: 3px solid var(--ottoman-crimson);
+}
+
+.history-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ottoman-crimson-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-meta {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.history-empty {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 16px 8px;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+.main-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 15px 20px 24px;
+}
+
+.nav-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-toggle {
+  display: none;
+  background: rgba(255, 248, 231, 0.14);
+  color: var(--ottoman-gold-bright);
+  border: 1px solid var(--ottoman-gold);
+  border-radius: 6px;
+  font-size: 1.15rem;
+  line-height: 1;
+  padding: 6px 9px;
+  cursor: pointer;
 }
 
 /* Sticky top navigation bar in royal Ottoman crimson with gold trim */
@@ -249,9 +396,36 @@ nav h2 {
   cursor: wait;
 }
 
-@media (width <= 1500px) {
-  body {
-    margin: 0;
+@media (width <= 900px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close,
+  .sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 29, 20, 0.45);
+    z-index: 25;
+  }
+
+  .main-content {
+    padding: 12px 12px 24px;
   }
 }
 
