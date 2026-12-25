@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ottoman Empire Emblem">
+  <defs>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9b1c24" />
+      <stop offset="100%" stop-color="#550b10" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2cf66" />
+      <stop offset="100%" stop-color="#d4af37" />
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#crimsonGrad)" stroke="url(#goldGrad)" stroke-width="3" />
+  <circle cx="32" cy="32" r="25" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.6" />
+  <!-- Crescent -->
+  <path
+    d="M36 16a16 16 0 1 0 0 32 13 13 0 1 1 0-32z"
+    fill="url(#goldGrad)"
+  />
+  <!-- Eight-pointed Ottoman-style star -->
+  <polygon
+    points="43,25 44.8,29.5 49.5,29.5 45.8,32.4 47.2,37 43,34.2 38.8,37 40.2,32.4 36.5,29.5 41.2,29.5"
+    fill="url(#goldGrad)"
+  />
+</svg>
